@@ -7,3 +7,6 @@
 ## Small outputs
 Use git diff --stat <base>...HEAD for committed scope plus git status --short for local changes. Inspect relevant hunks and new files. For large searches use git grep -l first.
 For noninteractive checks, prefix the command with bash .github/brief.sh (Git Bash on Windows). It returns the command status and limits output. Set BRIEF_KEEP=1 to retain a private temporary log for diagnosis, then remove it. Avoid retaining secrets. Use normal output for interactive commands.
+
+## Search
+From root: `bash .github/find.sh download app/lib/src/student_app.dart`. Five matching lines per page, up to 135 characters each. Prefix with PAGE=2 for the next page. Literal case-insensitive search covers tracked source files by default. Pass explicit paths for config, docs or other files. Check untracked files separately. Exit 1 means no matches. For complete context use git grep -n -F or read the relevant range. Inspect all affected callers for cross-cutting changes.
